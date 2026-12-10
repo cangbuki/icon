@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dentsu Studio 2026</title>
+<meta name="theme-color" content="#e9eaec">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#e9eaec;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#e9eaec}
+  #cfg{font:14px/1.5 system-ui,sans-serif;padding:24px;color:#1d1e21}
+</style>
+</head>
+<body>
+<!--
+  Pembungkus (wrapper) PWA untuk Web App Google Apps Script.
+  Halaman ini yang dipasang di layar utama Android (mode standalone, tanpa address bar),
+  lalu menampilkan Web App Apps Script satu layar penuh di dalamnya.
+  GANTI URL di bawah dengan link /exec Web App Anda.
+-->
+<script>
+  var EXEC_URL = 'https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT/exec';
+</script>
+<script>
+  (function(){
+    if(!/^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec/.test(EXEC_URL) || /GANTI_DENGAN/.test(EXEC_URL)){
+      document.body.innerHTML='<div id="cfg"><b>Pembungkus belum dikonfigurasi.</b><br>Buka <code>index.html</code>, ganti nilai <code>EXEC_URL</code> dengan link /exec Web App Anda.</div>';return;
+    }
+    var f=document.createElement('iframe');
+    f.id='app';f.title='Dentsu Studio 2026';
+    f.setAttribute('allow','fullscreen; geolocation; clipboard-write; clipboard-read');
+    f.setAttribute('allowfullscreen','');
+    f.src=EXEC_URL+(location.hash||'');
+    document.body.appendChild(f);
+    if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+  })();
+</script>
+</body>
+</html>

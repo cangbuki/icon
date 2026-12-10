@@ -1,0 +1,7 @@
+/* Service worker minimal: hanya memenuhi syarat pemasangan PWA. Tidak menyimpan cache, semua permintaan tetap lewat jaringan. */
+self.addEventListener('install', function(){ self.skipWaiting(); });
+self.addEventListener('activate', function(e){ e.waitUntil(self.clients.claim()); });
+self.addEventListener('fetch', function(e){
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== self.location.origin) return;
+  e.respondWith(fetch(e.request));
+});
